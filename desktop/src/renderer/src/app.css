@@ -287,6 +287,318 @@
   --color-verb-delete: #b4637a;
 }
 
+/*
+ * The gradient themes. Each paints a five-stop colour ramp down the window with a texture over
+ * it, as three body layers, topmost first: the texture, a scrim in the theme's own ground colour
+ * that keeps the far end of the ramp from washing out the text, then the ramp. Panels are
+ * translucent fills, as in the rocket themes. The SVG textures come from
+ * tools/theme-textures.mjs; hatching and fluted glass are plain gradients.
+ */
+
+/* Indigo hour: dusk indigo deepening to a peach horizon, under 11 px hatching. */
+:root[data-theme='indigo-hour'] {
+  --color-base: rgb(35 40 79 / 0.42);
+  --color-panel: rgb(30 33 66 / 0.86);
+  --color-line: rgb(244 201 158 / 0.16);
+  --color-accent: #f4c99e;
+  --color-fg: #f4edf2;
+  --color-fg-muted: #c9bfda;
+  --color-fg-faint: #9890b8;
+  --color-danger: #f29a9e;
+  --color-danger-soft: rgb(242 154 158 / 0.2);
+  --color-warning: #f4c99e;
+  --color-warning-soft: rgb(244 201 158 / 0.16);
+  --color-success: #8fd6b4;
+  --color-verb-get: #8fd6b4;
+  --color-verb-post: #9db8ff;
+  --color-verb-put: #f4c99e;
+  --color-verb-patch: #cda9f2;
+  --color-verb-delete: #f29a9e;
+}
+
+:root[data-theme='indigo-hour'] body {
+  background-color: #23284f;
+  background-image:
+    repeating-linear-gradient(135deg, rgb(18 16 48 / 0.34) 0 2px, transparent 2px 11px),
+    linear-gradient(
+      to bottom,
+      rgb(35 40 79 / 0.05) 0%,
+      rgb(35 40 79 / 0.25) 45%,
+      rgb(35 40 79 / 0.62) 100%
+    ),
+    linear-gradient(to bottom, #23284f 0%, #403d6e 25%, #826897 50%, #dba29e 75%, #f4c99e 100%);
+  background-size: auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Cedar smoke: charred wood browns rising to ash, drawn over with flowing lines. */
+:root[data-theme='cedar-smoke'] {
+  --color-base: rgb(30 26 23 / 0.45);
+  --color-panel: rgb(26 22 19 / 0.88);
+  --color-line: rgb(207 198 186 / 0.14);
+  --color-accent: #d9b98f;
+  --color-fg: #eee7dd;
+  --color-fg-muted: #bfb4a6;
+  --color-fg-faint: #94897c;
+  --color-danger: #e59d88;
+  --color-danger-soft: rgb(229 157 136 / 0.2);
+  --color-warning: #e0bf86;
+  --color-warning-soft: rgb(224 191 134 / 0.16);
+  --color-success: #a9c79b;
+  --color-verb-get: #a9c79b;
+  --color-verb-post: #9dbbd0;
+  --color-verb-put: #e0bf86;
+  --color-verb-patch: #c9a6c4;
+  --color-verb-delete: #e59d88;
+}
+
+:root[data-theme='cedar-smoke'] body {
+  background-color: #1e1a17;
+  background-image:
+    url('./assets/textures/flow-lines.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(30 26 23 / 0.05) 0%,
+      rgb(30 26 23 / 0.3) 45%,
+      rgb(30 26 23 / 0.66) 100%
+    ),
+    linear-gradient(to bottom, #1e1a17 0%, #3a312a 25%, #685b50 50%, #a09487 75%, #cfc6ba 100%);
+  background-size: 480px 288px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Moon haze: slate with a pale moonlit band through the middle, under film grain. */
+:root[data-theme='moon-haze'] {
+  --color-base: rgb(35 40 54 / 0.4);
+  --color-panel: rgb(31 35 47 / 0.86);
+  --color-line: rgb(226 216 199 / 0.14);
+  --color-accent: #e2d8c7;
+  --color-fg: #f0ece4;
+  --color-fg-muted: #bebab3;
+  --color-fg-faint: #8e93a0;
+  --color-danger: #e6a39c;
+  --color-danger-soft: rgb(230 163 156 / 0.2);
+  --color-warning: #e4cb96;
+  --color-warning-soft: rgb(228 203 150 / 0.16);
+  --color-success: #aacba5;
+  --color-verb-get: #aacba5;
+  --color-verb-post: #a3badb;
+  --color-verb-put: #e4cb96;
+  --color-verb-patch: #c3aeda;
+  --color-verb-delete: #e6a39c;
+}
+
+:root[data-theme='moon-haze'] body {
+  background-color: #3a404e;
+  background-image:
+    url('./assets/textures/film-grain.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(35 40 54 / 0.2) 0%,
+      rgb(35 40 54 / 0.3) 45%,
+      rgb(35 40 54 / 0.2) 100%
+    ),
+    linear-gradient(to bottom, #3a404e 0%, #a19d98 25%, #e2d8c7 50%, #747883 75%, #232836 100%);
+  background-size: 240px 240px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+  background-blend-mode: overlay, normal, normal;
+}
+
+/* Moss light: a pale lichen light theme over deep moss, with three engraved layers. */
+:root[data-theme='moss-light'] {
+  --color-base: rgb(223 227 211 / 0.35);
+  --color-panel: rgb(243 245 237 / 0.93);
+  --color-line: rgb(34 50 37 / 0.14);
+  --color-accent: #3f5a40;
+  --color-fg: #18231a;
+  --color-fg-muted: #465746;
+  --color-fg-faint: #6b7a69;
+  --color-danger: #a0403c;
+  --color-danger-soft: rgb(160 64 60 / 0.16);
+  --color-warning: #86601c;
+  --color-warning-soft: rgb(134 96 28 / 0.16);
+  --color-success: #2d6a39;
+  --color-verb-get: #2d6a39;
+  --color-verb-post: #2b5d78;
+  --color-verb-put: #86601c;
+  --color-verb-patch: #674f8e;
+  --color-verb-delete: #a0403c;
+}
+
+:root[data-theme='moss-light'] body {
+  background-color: #dfe3d3;
+  background-image:
+    url('./assets/textures/engraving.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(223 227 211 / 0.0) 0%,
+      rgb(223 227 211 / 0.2) 45%,
+      rgb(223 227 211 / 0.55) 100%
+    ),
+    linear-gradient(to bottom, #dfe3d3 0%, #a6b79c 25%, #5d765d 50%, #223225 75%, #090d0a 100%);
+  background-size: cover, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Kelp forest: deep sea green rising to a sandy kelp gold, seen through fluted glass. */
+:root[data-theme='kelp-forest'] {
+  --color-base: rgb(8 19 15 / 0.4);
+  --color-panel: rgb(9 21 18 / 0.88);
+  --color-line: rgb(227 215 164 / 0.13);
+  --color-accent: #dccd8f;
+  --color-fg: #ece9d6;
+  --color-fg-muted: #b3bba6;
+  --color-fg-faint: #83917f;
+  --color-danger: #ea9a8c;
+  --color-danger-soft: rgb(234 154 140 / 0.2);
+  --color-warning: #e3d7a4;
+  --color-warning-soft: rgb(227 215 164 / 0.16);
+  --color-success: #9fd3a8;
+  --color-verb-get: #9fd3a8;
+  --color-verb-post: #8dc8ca;
+  --color-verb-put: #e3d7a4;
+  --color-verb-patch: #c4b2da;
+  --color-verb-delete: #ea9a8c;
+}
+
+:root[data-theme='kelp-forest'] body {
+  background-color: #08130f;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0) 0,
+      rgb(255 255 255 / 0.1) 3px,
+      rgb(255 255 255 / 0.02) 7px,
+      rgb(0 0 0 / 0.22) 12px,
+      rgb(0 0 0 / 0.05) 14px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(8 19 15 / 0.0) 0%,
+      rgb(8 19 15 / 0.25) 45%,
+      rgb(8 19 15 / 0.6) 100%
+    ),
+    linear-gradient(to bottom, #08130f 0%, #15332f 25%, #51664d 50%, #a5a36e 75%, #e3d7a4 100%);
+  background-size: auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Fuji morning: a warm dawn light theme fading to mountain blue in contour bands. */
+:root[data-theme='fuji-morning'] {
+  --color-base: rgb(244 234 226 / 0.3);
+  --color-panel: rgb(252 247 243 / 0.92);
+  --color-line: rgb(62 80 121 / 0.15);
+  --color-accent: #3e5079;
+  --color-fg: #232c47;
+  --color-fg-muted: #545e7c;
+  --color-fg-faint: #7a839c;
+  --color-danger: #b0465a;
+  --color-danger-soft: rgb(176 70 90 / 0.16);
+  --color-warning: #9a5c24;
+  --color-warning-soft: rgb(154 92 36 / 0.16);
+  --color-success: #2b735a;
+  --color-verb-get: #2b735a;
+  --color-verb-post: #3a5ba3;
+  --color-verb-put: #9a5c24;
+  --color-verb-patch: #7350a3;
+  --color-verb-delete: #b0465a;
+}
+
+:root[data-theme='fuji-morning'] body {
+  background-color: #f4eae2;
+  background-image:
+    url('./assets/textures/contour-bands.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(244 234 226 / 0.0) 0%,
+      rgb(244 234 226 / 0.18) 45%,
+      rgb(244 234 226 / 0.5) 100%
+    ),
+    linear-gradient(to bottom, #f4eae2 0%, #ecc8b8 25%, #c0b7be 50%, #7989a7 75%, #3e5079 100%);
+  background-size: 100% 100%, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Low tide: deep water darkening the top, sea glass toward the foot, under wave lines. */
+:root[data-theme='low-tide'] {
+  --color-base: rgb(10 26 36 / 0.4);
+  --color-panel: rgb(9 24 33 / 0.88);
+  --color-line: rgb(200 213 199 / 0.13);
+  --color-accent: #86b1ac;
+  --color-fg: #e6eeea;
+  --color-fg-muted: #aec4c1;
+  --color-fg-faint: #7a9a9c;
+  --color-danger: #ef9f95;
+  --color-danger-soft: rgb(239 159 149 / 0.2);
+  --color-warning: #e4cb8c;
+  --color-warning-soft: rgb(228 203 140 / 0.16);
+  --color-success: #9ed6a8;
+  --color-verb-get: #9ed6a8;
+  --color-verb-post: #8dbcdc;
+  --color-verb-put: #e4cb8c;
+  --color-verb-patch: #bca9e0;
+  --color-verb-delete: #ef9f95;
+}
+
+:root[data-theme='low-tide'] body {
+  background-color: #0a1a24;
+  background-image:
+    url('./assets/textures/wave-lines.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(10 26 36 / 0.0) 0%,
+      rgb(10 26 36 / 0.25) 45%,
+      rgb(10 26 36 / 0.62) 100%
+    ),
+    linear-gradient(to bottom, #0a1a24 0%, #173c4a 25%, #3e767e 50%, #86b1ac 75%, #c8d5c7 100%);
+  background-size: 480px 280px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* Snow country: a cold grey light theme with an ASCII snowfall thinning toward slate. */
+:root[data-theme='snow-country'] {
+  --color-base: rgb(214 218 223 / 0.3);
+  --color-panel: rgb(244 246 248 / 0.93);
+  --color-line: rgb(37 42 50 / 0.14);
+  --color-accent: #252a32;
+  --color-fg: #1c2129;
+  --color-fg-muted: #4b535e;
+  --color-fg-faint: #717985;
+  --color-danger: #a33e4d;
+  --color-danger-soft: rgb(163 62 77 / 0.16);
+  --color-warning: #8f5f1c;
+  --color-warning-soft: rgb(143 95 28 / 0.16);
+  --color-success: #2b7052;
+  --color-verb-get: #2b7052;
+  --color-verb-post: #2b5c8c;
+  --color-verb-put: #8f5f1c;
+  --color-verb-patch: #664c96;
+  --color-verb-delete: #a33e4d;
+}
+
+:root[data-theme='snow-country'] body {
+  background-color: #d6dadf;
+  background-image:
+    url('./assets/textures/ascii.svg'),
+    linear-gradient(
+      to bottom,
+      rgb(214 218 223 / 0.0) 0%,
+      rgb(214 218 223 / 0.2) 45%,
+      rgb(214 218 223 / 0.55) 100%
+    ),
+    linear-gradient(to bottom, #d6dadf 0%, #c7cdd4 25%, #9ba2ac 50%, #59606b 75%, #252a32 100%);
+  background-size: cover, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
 :root[data-theme='light'] {
   --color-base: #f3f4f6;
   --color-panel: #ffffff;

@@ -1,6 +1,9 @@
 /** Theme choice: follow the system, or force a concrete theme. Persisted in the renderer only. */
 
-/** The themes that actually paint. The `rocket-*` themes carry a photograph behind the UI. */
+/**
+ * The themes that actually paint. The `rocket-*` themes carry a photograph behind the UI, and the
+ * gradient themes (indigo-hour through snow-country) a textured colour ramp.
+ */
 export type ThemeName =
   | 'light'
   | 'dark'
@@ -12,6 +15,14 @@ export type ThemeName =
   | 'gruvbox'
   | 'solarized'
   | 'rose-dawn'
+  | 'indigo-hour'
+  | 'cedar-smoke'
+  | 'moon-haze'
+  | 'moss-light'
+  | 'kelp-forest'
+  | 'fuji-morning'
+  | 'low-tide'
+  | 'snow-country'
 export type ThemeChoice = 'system' | ThemeName
 
 const NAMES: ThemeName[] = [
@@ -24,7 +35,15 @@ const NAMES: ThemeName[] = [
   'dracula',
   'gruvbox',
   'solarized',
-  'rose-dawn'
+  'rose-dawn',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'moss-light',
+  'kelp-forest',
+  'fuji-morning',
+  'low-tide',
+  'snow-country'
 ]
 
 /** The palette's theme targets, with the name each shows. */
@@ -40,7 +59,15 @@ export const THEMES: { name: ThemeName; label: string }[] = NAMES.map((name) => 
     dracula: 'Dracula',
     gruvbox: 'Gruvbox',
     solarized: 'Solarized Light',
-    'rose-dawn': 'Rosé Dawn'
+    'rose-dawn': 'Rosé Dawn',
+    'indigo-hour': 'Indigo Hour',
+    'cedar-smoke': 'Cedar Smoke',
+    'moon-haze': 'Moon Haze',
+    'moss-light': 'Moss Light',
+    'kelp-forest': 'Kelp Forest',
+    'fuji-morning': 'Fuji Morning',
+    'low-tide': 'Low Tide',
+    'snow-country': 'Snow Country'
   }[name]
 }))
 
@@ -55,7 +82,15 @@ const CYCLE: ThemeName[] = [
   'dracula',
   'gruvbox',
   'solarized',
-  'rose-dawn'
+  'rose-dawn',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'moss-light',
+  'kelp-forest',
+  'fuji-morning',
+  'low-tide',
+  'snow-country'
 ]
 
 export const theme = $state<{ choice: ThemeChoice; resolved: ThemeName }>({
@@ -63,8 +98,24 @@ export const theme = $state<{ choice: ThemeChoice; resolved: ThemeName }>({
   resolved: 'dark'
 })
 
-/** Dark surfaces. rocket-daylight carries a photo but is light, so it is not listed. */
-const DARK: ThemeName[] = ['dark', 'rocket-night', 'violet', 'nord', 'dracula', 'gruvbox']
+/**
+ * Dark surfaces. rocket-daylight carries a photo but is light, so it is not listed; nor are the
+ * light gradient themes (moss-light, fuji-morning, snow-country), whose ramps only darken toward
+ * the foot of the window, under opaque-enough panels.
+ */
+const DARK: ThemeName[] = [
+  'dark',
+  'rocket-night',
+  'violet',
+  'nord',
+  'dracula',
+  'gruvbox',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'kelp-forest',
+  'low-tide'
+]
 
 /** Whether the resolved theme wants dark syntax colours. Ask this, never compare against 'dark'. */
 export function isDark(): boolean {
@@ -82,7 +133,8 @@ function resolve(choice: ThemeChoice): ThemeName {
 
 /**
  * The opaque colour the native window wears behind each theme. The rocket themes paint a
- * translucent base over a photo, so they name the plain colour closest to what shows through.
+ * translucent base over a photo, and the gradient themes over a colour ramp, so they name the
+ * plain colour closest to what shows through at the top of the window.
  */
 const WINDOW_COLOR: Record<ThemeName, string> = {
   light: '#f3f4f6',
@@ -94,7 +146,15 @@ const WINDOW_COLOR: Record<ThemeName, string> = {
   dracula: '#21222c',
   gruvbox: '#1d2021',
   solarized: '#eee8d5',
-  'rose-dawn': '#f2e9e1'
+  'rose-dawn': '#f2e9e1',
+  'indigo-hour': '#23284f',
+  'cedar-smoke': '#1e1a17',
+  'moon-haze': '#2a2f3c',
+  'moss-light': '#dfe3d3',
+  'kelp-forest': '#08130f',
+  'fuji-morning': '#f4eae2',
+  'low-tide': '#0a1a24',
+  'snow-country': '#d6dadf'
 }
 
 export function applyTheme(): void {

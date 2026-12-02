@@ -32,7 +32,15 @@ const THEMES = [
   'dracula',
   'gruvbox',
   'solarized',
-  'rose-dawn'
+  'rose-dawn',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'moss-light',
+  'kelp-forest',
+  'fuji-morning',
+  'low-tide',
+  'snow-country'
 ]
 const THEME = THEMES.includes(process.env.PING_SHOT_THEME) ? process.env.PING_SHOT_THEME : 'dark'
 if (process.env.PING_SHOT_THEME && process.env.PING_SHOT_THEME !== THEME) {
