@@ -147,7 +147,7 @@
           type="submit"
           data-role="save-request-accept"
           disabled={!valid}
-          class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition
+          class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition
                  hover:brightness-110 disabled:opacity-40 disabled:hover:brightness-100"
         >
           Save

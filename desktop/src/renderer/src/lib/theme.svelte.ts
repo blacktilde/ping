@@ -93,9 +93,14 @@ const CYCLE: ThemeName[] = [
   'snow-country'
 ]
 
-export const theme = $state<{ choice: ThemeChoice; resolved: ThemeName }>({
+/**
+ * `preview` is a theme painted without being chosen: the theme picker sets it while a card is
+ * hovered or focused, and nothing persists it. `resolved` is what is painted, preview included.
+ */
+export const theme = $state<{ choice: ThemeChoice; resolved: ThemeName; preview: ThemeName | null }>({
   choice: 'system',
-  resolved: 'dark'
+  resolved: 'dark',
+  preview: null
 })
 
 /**
@@ -122,9 +127,33 @@ export function isDark(): boolean {
   return DARK.includes(theme.resolved)
 }
 
+/** Whether a given theme is dark, for UI that lists themes rather than paints one. */
+export function isDarkTheme(name: ThemeName): boolean {
+  return DARK.includes(name)
+}
+
+/** Themes that paint a picture or a texture behind the panels rather than a flat colour. */
+const TEXTURED: ThemeName[] = [
+  'rocket-night',
+  'rocket-daylight',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'moss-light',
+  'kelp-forest',
+  'fuji-morning',
+  'low-tide',
+  'snow-country'
+]
+
+export function isTextured(name: ThemeName): boolean {
+  return TEXTURED.includes(name)
+}
+
 const systemPreference = window.matchMedia('(prefers-color-scheme: light)')
 
-function resolve(choice: ThemeChoice): ThemeName {
+/** The theme a choice paints right now; `system` follows the OS between light and dark. */
+export function resolve(choice: ThemeChoice): ThemeName {
   if (choice === 'system') {
     return systemPreference.matches ? 'light' : 'dark'
   }
@@ -158,7 +187,7 @@ const WINDOW_COLOR: Record<ThemeName, string> = {
 }
 
 export function applyTheme(): void {
-  theme.resolved = resolve(theme.choice)
+  theme.resolved = theme.preview ?? resolve(theme.choice)
   document.documentElement.dataset.theme = theme.resolved
   // The shell remembers it, so the next launch opens in this colour instead of flashing dark.
   window.ping.setWindowBackground(WINDOW_COLOR[theme.resolved])
@@ -166,11 +195,25 @@ export function applyTheme(): void {
 
 export function setTheme(choice: ThemeChoice): void {
   theme.choice = choice
+  theme.preview = null
   try {
     localStorage.setItem('ping.theme', choice)
   } catch {
     // A locked-down profile just means the choice is not remembered.
   }
+  applyTheme()
+}
+
+/**
+ * Paints a theme without choosing it, or with null puts the chosen one back. Nothing is stored,
+ * so a preview never outlives the window; the shell's window colour follows it all the same, so
+ * a resize while previewing does not flash the old colour at the edges.
+ */
+export function previewTheme(name: ThemeName | null): void {
+  if (theme.preview === name) {
+    return
+  }
+  theme.preview = name
   applyTheme()
 }
 

@@ -78,7 +78,7 @@
   } from './lib/vars.svelte'
   import { loadSecretRows, persistSecretRows, refreshSecretNames } from './lib/secrets.svelte'
   import { setSecret } from './lib/secrets'
-  import { cycleTheme, nextTheme, setTheme, THEMES } from './lib/theme.svelte'
+  import { cycleTheme, nextTheme, setTheme, theme, THEMES } from './lib/theme.svelte'
   import KeyValueEditor from './components/KeyValueEditor.svelte'
   import VariableMenu from './components/VariableMenu.svelte'
   import BodyEditor from './components/BodyEditor.svelte'
@@ -116,6 +116,7 @@
   let storeError = $state('')
   let showVariables = $state(false)
   let showAbout = $state(false)
+  let showThemePicker = $state(false)
   let paletteOpen = $state(false)
   let showNetwork = $state(false)
   let showLogs = $state(readLogsOpen())
@@ -957,6 +958,12 @@
 
   // The keydown handler accepts Meta (macOS) or Ctrl (everything else), so the hint must
   // not lie about which one.
+  const themeLabel = $derived(
+    theme.choice === 'system'
+      ? 'System'
+      : (THEMES.find((entry) => entry.name === theme.choice)?.label ?? theme.choice)
+  )
+
   const modKey = $derived(navigator.platform.toLowerCase().includes('mac') ? '⌘' : 'Ctrl+')
 
   function cycleTab(delta: number): void {
@@ -1247,6 +1254,11 @@
         run: () => (showVariables = !showVariables)
       },
       {
+        id: 'theme-picker',
+        label: 'Choose theme…',
+        run: () => (showThemePicker = true)
+      },
+      {
         id: 'theme',
         label: `Theme: ${nextTheme()}`,
         run: cycleTheme
@@ -1439,6 +1451,35 @@
                    hover:text-fg"
           >
             Variables
+          </button>
+
+          <button
+            type="button"
+            data-role="theme-picker-open"
+            onclick={() => (showThemePicker = true)}
+            aria-haspopup="dialog"
+            aria-label="Choose theme"
+            title="Theme: {themeLabel}"
+            class="rounded-md p-1.5 text-fg-faint transition hover:bg-line/60 hover:text-fg"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"
+              />
+              <circle cx="7.5" cy="11" r="1" />
+              <circle cx="10" cy="7" r="1" />
+              <circle cx="14.5" cy="7" r="1" />
+              <circle cx="17" cy="10.5" r="1" />
+            </svg>
           </button>
 
           {#if info}
@@ -1674,7 +1715,7 @@
                  motion-reduce:transition-none
                  {active.inFlight
             ? 'border-danger/60 bg-danger/10 text-danger hover:bg-danger/15'
-            : 'border-accent bg-accent text-white hover:brightness-110'}"
+            : 'border-accent bg-accent text-on-accent hover:brightness-110'}"
         >
           {@render sendFace('idle', 'Send')}
           {@render sendFace('sending', 'Cancel')}
@@ -2147,6 +2188,12 @@
         onExport={(paths) => void exportCollections(paths)}
         onCancel={() => (showExport = false)}
       />
+    {/await}
+  {/if}
+
+  {#if showThemePicker}
+    {#await import('./components/ThemePicker.svelte') then { default: ThemePicker }}
+      <ThemePicker onClose={() => (showThemePicker = false)} />
     {/await}
   {/if}
 

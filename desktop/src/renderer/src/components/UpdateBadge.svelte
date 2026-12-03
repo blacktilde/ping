@@ -195,7 +195,7 @@
                 type="button"
                 data-role="update-download"
                 onclick={() => void downloadUpdate()}
-                class="rounded-md bg-accent px-3 py-1 font-medium text-white transition
+                class="rounded-md bg-accent px-3 py-1 font-medium text-on-accent transition
                        hover:brightness-110"
               >
                 Download
@@ -212,7 +212,7 @@
                 type="button"
                 data-role="update-install"
                 onclick={install}
-                class="rounded-md bg-accent px-3 py-1 font-medium text-white transition
+                class="rounded-md bg-accent px-3 py-1 font-medium text-on-accent transition
                        hover:brightness-110"
               >
                 Restart and install
@@ -229,7 +229,7 @@
                 type="button"
                 data-role="update-retry"
                 onclick={() => void checkForUpdates()}
-                class="rounded-md bg-accent px-3 py-1 font-medium text-white transition
+                class="rounded-md bg-accent px-3 py-1 font-medium text-on-accent transition
                        hover:brightness-110"
               >
                 Retry

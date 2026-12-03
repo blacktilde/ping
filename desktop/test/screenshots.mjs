@@ -356,6 +356,18 @@ try {
     await wait(300)
     await capture('variables.png')
   }
+
+  if (want('theme-picker')) {
+    console.log('--- theme picker')
+    await openRequest('List users', '{{baseUrl}}/users')
+    await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+    await waitFor(
+      async () => (await evaluate(`document.querySelectorAll('[data-role="theme-card"]').length`)) > 0,
+      4000,
+      'the theme picker'
+    )
+    await capture('theme-picker.png')
+  }
 } catch (cause) {
   console.error(`FAIL: ${cause instanceof Error ? cause.message : String(cause)}`)
   process.exitCode = 1
