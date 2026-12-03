@@ -68,7 +68,7 @@
           onclick={() => settleConfirm(true)}
           class="rounded-lg px-4 py-2 text-sm font-medium transition
                  {shown.destructive
-            ? 'bg-danger text-white hover:brightness-110'
+            ? 'bg-danger text-on-danger hover:brightness-110'
             : 'bg-accent text-on-accent hover:brightness-110'}"
         >
           {shown.confirmLabel}

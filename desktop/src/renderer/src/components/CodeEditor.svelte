@@ -4,8 +4,9 @@
   import { EditorView } from '@codemirror/view'
   import { basicSetup } from 'codemirror'
   import { json, jsonParseLinter } from '@codemirror/lang-json'
+  import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
   import { linter } from '@codemirror/lint'
-  import { oneDark } from '@codemirror/theme-one-dark'
+  import { tags } from '@lezer/highlight'
   import type { Completion, CompletionContext, CompletionResult } from '@codemirror/autocomplete'
   import { applyCompletion, openPlaceholder } from '../lib/completion'
   import { currentOptions } from '../lib/completion.svelte'
@@ -38,7 +39,7 @@
   // which on a large body costs tens of milliseconds on every keystroke.
   let current = value
 
-  // oneDark supplies the token colours; this trims it to the app's panel surface.
+  // Size and surface: the editor sits transparent on whatever panel holds it.
   const appearance = EditorView.theme({
     '&': { height: '100%', fontSize: '13px', backgroundColor: 'transparent' },
     '.cm-scroller': {
@@ -78,15 +79,84 @@
 
   const themeCompartment = new Compartment()
 
-  const lightLayer = EditorView.theme({
-    '&': { backgroundColor: 'transparent', color: '#1f2933' },
-    '.cm-gutters': { backgroundColor: 'transparent', color: '#7b8794', border: 'none' },
-    '.cm-activeLine': { backgroundColor: 'rgba(0, 0, 0, 0.04)' },
-    '.cm-activeLineGutter': { backgroundColor: 'rgba(0, 0, 0, 0.04)' }
-  })
+  /*
+   * Token colours come from the theme's own variables rather than a fixed editor palette, so a
+   * body reads in the colours of the theme around it. JSON maps onto the method colours every
+   * theme already tunes for contrast on its panels: keys like POST, strings like GET, numbers
+   * like PUT, literals like PATCH.
+   */
+  const highlight = HighlightStyle.define([
+    { tag: tags.propertyName, color: 'var(--color-verb-post)' },
+    { tag: [tags.string, tags.special(tags.string)], color: 'var(--color-verb-get)' },
+    { tag: tags.number, color: 'var(--color-verb-put)' },
+    { tag: [tags.bool, tags.null, tags.atom, tags.keyword], color: 'var(--color-verb-patch)' },
+    {
+      tag: [tags.punctuation, tags.separator, tags.bracket, tags.squareBracket, tags.brace],
+      color: 'var(--color-fg-muted)'
+    },
+    { tag: tags.comment, color: 'var(--color-fg-faint)', fontStyle: 'italic' },
+    { tag: tags.invalid, color: 'var(--color-danger)' }
+  ])
 
+  const tint = (variable: string, percent: number): string =>
+    `color-mix(in srgb, var(${variable}) ${percent}%, transparent)`
+
+  /**
+   * The editor's chrome in the theme's colours. Everything but `dark` is a CSS variable, so the
+   * colours follow a theme change by themselves; the compartment is reconfigured only so
+   * CodeMirror's own defaults (search panel, scrollbars) pick the matching light or dark base.
+   */
   function themeLayer(): Extension {
-    return isDark() ? oneDark : lightLayer
+    return EditorView.theme(
+      {
+        '&': { color: 'var(--color-fg)' },
+        '.cm-content': { caretColor: 'var(--color-accent)' },
+        '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--color-accent)' },
+        '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
+          { backgroundColor: tint('--color-accent', 26) },
+        '.cm-gutters': { color: 'var(--color-fg-faint)' },
+        '.cm-activeLine': { backgroundColor: tint('--color-fg', 4) },
+        '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--color-fg-muted)' },
+        '&.cm-focused .cm-matchingBracket': { backgroundColor: tint('--color-accent', 22), outline: 'none' },
+        '&.cm-focused .cm-nonmatchingBracket': { backgroundColor: tint('--color-danger', 22), outline: 'none' },
+        '.cm-selectionMatch': { backgroundColor: tint('--color-accent', 14) },
+        '.cm-searchMatch': {
+          backgroundColor: tint('--color-warning', 22),
+          outline: `1px solid ${tint('--color-warning', 45)}`
+        },
+        '.cm-searchMatch.cm-searchMatch-selected': { backgroundColor: tint('--color-accent', 32) },
+        '.cm-foldPlaceholder': {
+          backgroundColor: 'transparent',
+          border: '1px solid var(--color-line)',
+          color: 'var(--color-fg-muted)'
+        },
+        '.cm-panels': { backgroundColor: 'var(--color-panel)', color: 'var(--color-fg)' },
+        '.cm-panels.cm-panels-top': { borderBottom: '1px solid var(--color-line)' },
+        '.cm-panels.cm-panels-bottom': { borderTop: '1px solid var(--color-line)' },
+        '.cm-textfield': {
+          backgroundColor: 'var(--color-base)',
+          border: '1px solid var(--color-line)',
+          borderRadius: '6px',
+          color: 'var(--color-fg)'
+        },
+        '.cm-button': {
+          backgroundImage: 'none',
+          backgroundColor: 'var(--color-base)',
+          border: '1px solid var(--color-line)',
+          borderRadius: '6px',
+          color: 'var(--color-fg)'
+        },
+        '.cm-tooltip': {
+          backgroundColor: 'var(--color-panel)',
+          border: '1px solid var(--color-line)',
+          borderRadius: '8px',
+          color: 'var(--color-fg)'
+        },
+        '.cm-diagnostic-error': { borderLeftColor: 'var(--color-danger)' },
+        '.cm-diagnostic-warning': { borderLeftColor: 'var(--color-warning)' }
+      },
+      { dark: isDark() }
+    )
   }
 
   /**
@@ -125,6 +195,7 @@
     const list: Extension[] = [
       basicSetup,
       appearance,
+      syntaxHighlighting(highlight),
       themeCompartment.of(themeLayer()),
       EditorView.lineWrapping,
       EditorView.contentAttributes.of({ 'aria-label': label }),
@@ -150,7 +221,7 @@
       )
     }
     if (readonly) {
-      // A response has no cursor, so oneDark's active-line band would mark a line for no reason.
+      // A response has no cursor, so an active-line band would mark a line for no reason.
       list.push(EditorState.readOnly.of(true), Prec.highest(noActiveLine))
     }
     return list
