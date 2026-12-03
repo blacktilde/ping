@@ -58,7 +58,8 @@ function smooth(pts) {
   return d
 }
 
-// Flow lines (cedar-smoke): 12 px spacing, drifting noise. Every term's period divides the
+// Flow lines (cedar-smoke): 12 px spacing, drifting noise. Kept faint: they run behind the tab
+// strip's labels, where anything stronger reads as noise. Every term's period divides the
 // tile, so the edges meet.
 {
   const W = 480
@@ -77,7 +78,7 @@ function smooth(pts) {
         1.0 * Math.sin(TAU * (u * 12) + ph[2] + TAU * v * 5)
       pts.push([x, y0 + dy])
     }
-    paths.push(`<path d="${smooth(pts)}" fill="none" stroke="#f3ece2" stroke-opacity="0.22"/>`)
+    paths.push(`<path d="${smooth(pts)}" fill="none" stroke="#f3ece2" stroke-opacity="0.14"/>`)
   }
   write('flow-lines.svg', svg(W, H, paths.join('')))
 }
@@ -96,7 +97,7 @@ function smooth(pts) {
       pts.push(`${f1(x)} ${f1(y0 + dy)}`)
     }
     paths.push(
-      `<path d="M${pts.join(' L')}" fill="none" stroke="#e6f0ea" stroke-opacity="0.2" stroke-width="1.1" stroke-linejoin="round"/>`
+      `<path d="M${pts.join(' L')}" fill="none" stroke="#e6f0ea" stroke-opacity="0.13" stroke-width="1.1" stroke-linejoin="round"/>`
     )
   }
   write('wave-lines.svg', svg(W, H, paths.join('')))
@@ -184,7 +185,7 @@ const H = 1000
     const text = line.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     rows.push(
       `<text x="0" y="${(r + 1) * ch - 2}" textLength="${Math.round(cols * cw)}" xml:space="preserve" ` +
-        `fill="#fff" fill-opacity="${(0.3 + 0.25 * level).toFixed(2)}">${text}</text>`
+        `fill="#fff" fill-opacity="${(0.22 + 0.2 * level).toFixed(2)}">${text}</text>`
     )
   }
   const body = `<g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">${rows.join('')}</g>`

@@ -355,7 +355,7 @@
 :root[data-theme='indigo-hour'],
 [data-theme-swatch='indigo-hour'] {
   --color-base: rgb(35 40 79 / 0.42);
-  --color-panel: rgb(30 33 66 / 0.86);
+  --color-panel: rgb(30 33 66 / 0.94);
   --color-line: rgb(244 201 158 / 0.16);
   --color-accent: #f4c99e;
   --color-on-accent: #23284f;
@@ -395,7 +395,7 @@
 :root[data-theme='cedar-smoke'],
 [data-theme-swatch='cedar-smoke'] {
   --color-base: rgb(30 26 23 / 0.45);
-  --color-panel: rgb(26 22 19 / 0.88);
+  --color-panel: rgb(26 22 19 / 0.94);
   --color-line: rgb(207 198 186 / 0.14);
   --color-accent: #d9b98f;
   --color-on-accent: #1e1a17;
@@ -435,7 +435,7 @@
 :root[data-theme='moon-haze'],
 [data-theme-swatch='moon-haze'] {
   --color-base: rgb(35 40 54 / 0.4);
-  --color-panel: rgb(31 35 47 / 0.86);
+  --color-panel: rgb(31 35 47 / 0.94);
   --color-line: rgb(226 216 199 / 0.14);
   --color-accent: #e2d8c7;
   --color-on-accent: #232836;
@@ -516,7 +516,7 @@
 :root[data-theme='kelp-forest'],
 [data-theme-swatch='kelp-forest'] {
   --color-base: rgb(8 19 15 / 0.4);
-  --color-panel: rgb(9 21 18 / 0.88);
+  --color-panel: rgb(9 21 18 / 0.94);
   --color-line: rgb(227 215 164 / 0.13);
   --color-accent: #dccd8f;
   --color-on-accent: #08130f;
@@ -603,7 +603,7 @@
 :root[data-theme='low-tide'],
 [data-theme-swatch='low-tide'] {
   --color-base: rgb(10 26 36 / 0.4);
-  --color-panel: rgb(9 24 33 / 0.88);
+  --color-panel: rgb(9 24 33 / 0.94);
   --color-line: rgb(200 213 199 / 0.13);
   --color-accent: #86b1ac;
   --color-on-accent: #0a1a24;
