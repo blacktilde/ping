@@ -189,6 +189,9 @@ const WINDOW_COLOR: Record<ThemeName, string> = {
 export function applyTheme(): void {
   theme.resolved = theme.preview ?? resolve(theme.choice)
   document.documentElement.dataset.theme = theme.resolved
+  // Native controls (a select's option list, scrollbars, date fields) follow color-scheme, not
+  // the theme's variables: without it every dark theme opens light pop-ups.
+  document.documentElement.style.colorScheme = isDark() ? 'dark' : 'light'
   // The shell remembers it, so the next launch opens in this colour instead of flashing dark.
   window.ping.setWindowBackground(WINDOW_COLOR[theme.resolved])
 }

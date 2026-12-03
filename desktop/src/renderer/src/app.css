@@ -30,8 +30,16 @@
   --color-panel: #14171c;
   --color-line: #232830;
   --color-accent: #4f8cff;
-  /* Text and icons on an accent fill. A theme whose accent is pale sets a dark ink instead. */
-  --color-on-accent: #ffffff;
+  /*
+   * Text and icons on an accent fill. White where the accent is dark enough to carry it; a dark
+   * ink from the theme's own ground where it is not, as here (white on this blue is 3.2:1).
+   */
+  --color-on-accent: #0b0d10;
+  /*
+   * Text on a danger fill, such as a destructive confirm button. The ink that suits a theme's
+   * accent suits its danger colour too: both are pale on dark themes and deep on light ones.
+   */
+  --color-on-danger: var(--color-on-accent);
   --color-fg: #e6e9ef;
   --color-fg-muted: #9aa4b2;
   --color-fg-faint: #6b7280;
@@ -88,7 +96,7 @@
 }
 
 [data-theme-swatch='dark'] {
-  --color-on-accent: #ffffff;
+  --color-on-accent: #0b0d10;
   --color-base: #0b0d10;
   --color-panel: #14171c;
   --color-line: #232830;
@@ -114,6 +122,7 @@
   --color-panel: rgb(7 10 15 / 0.78);
   --color-line: rgb(255 255 255 / 0.1);
   --color-accent: #6f9dff;
+  --color-on-accent: #070a0f;
   --color-fg: #eef1f6;
   --color-fg-muted: #b3bcc9;
   --color-fg-faint: #7d8798;
@@ -160,17 +169,18 @@
   --color-panel: rgb(255 255 255 / 0.72);
   --color-line: rgb(15 23 42 / 0.12);
   --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
   --color-fg: #16202e;
   --color-fg-muted: #45546a;
-  --color-fg-faint: #76849a;
-  --color-danger: #dc2626;
+  --color-fg-faint: #6b7a91;
+  --color-danger: #cb2121;
   --color-danger-soft: rgb(254 226 226 / 0.8);
-  --color-warning: #b45309;
+  --color-warning: #b25209;
   --color-warning-soft: rgb(254 243 199 / 0.8);
-  --color-success: #059669;
+  --color-success: #047e58;
   --color-verb-get: #047857;
   --color-verb-post: #0369a1;
-  --color-verb-put: #b45309;
+  --color-verb-put: #b25209;
   --color-verb-patch: #6d28d9;
   --color-verb-delete: #be123c;
 }
@@ -211,9 +221,10 @@
   --color-panel: #272247;
   --color-line: #3a3560;
   --color-accent: #c294ff;
+  --color-on-accent: #1d1b2c;
   --color-fg: #d1d0e2;
-  --color-fg-muted: #8481a7;
-  --color-fg-faint: #625e87;
+  --color-fg-muted: #8f8caf;
+  --color-fg-faint: #726e9a;
   --color-danger: #ff7a8a;
 }
 
@@ -224,19 +235,20 @@
   --color-panel: #3b4252;
   --color-line: #4c566a;
   --color-accent: #88c0d0;
+  --color-on-accent: #2e3440;
   --color-fg: #eceff4;
   --color-fg-muted: #b8c2d4;
-  --color-fg-faint: #7b88a1;
-  --color-danger: #bf616a;
-  --color-danger-soft: rgb(191 97 106 / 0.25);
+  --color-fg-faint: #8390a7;
+  --color-danger: #deacb1;
+  --color-danger-soft: rgb(191 97 106 / 0.12);
   --color-warning: #ebcb8b;
-  --color-warning-soft: rgb(235 203 139 / 0.18);
+  --color-warning-soft: rgb(235 203 139 / 0.14);
   --color-success: #a3be8c;
   --color-verb-get: #a3be8c;
-  --color-verb-post: #81a1c1;
+  --color-verb-post: #99b3cd;
   --color-verb-put: #ebcb8b;
-  --color-verb-patch: #b48ead;
-  --color-verb-delete: #d08770;
+  --color-verb-patch: #c5a8c0;
+  --color-verb-delete: #dba392;
 }
 
 /* Dracula: the familiar deep purple-grey with a pink accent. */
@@ -246,11 +258,12 @@
   --color-panel: #282a36;
   --color-line: #44475a;
   --color-accent: #ff79c6;
+  --color-on-accent: #21222c;
   --color-fg: #f8f8f2;
   --color-fg-muted: #bdc0d4;
-  --color-fg-faint: #6272a4;
-  --color-danger: #ff5555;
-  --color-danger-soft: rgb(255 85 85 / 0.22);
+  --color-fg-faint: #6574a5;
+  --color-danger: #ff7272;
+  --color-danger-soft: rgb(255 85 85 / 0.12);
   --color-warning: #f1fa8c;
   --color-warning-soft: rgb(241 250 140 / 0.14);
   --color-success: #50fa7b;
@@ -258,7 +271,7 @@
   --color-verb-post: #8be9fd;
   --color-verb-put: #ffb86c;
   --color-verb-patch: #bd93f9;
-  --color-verb-delete: #ff5555;
+  --color-verb-delete: #ff5959;
 }
 
 /* Gruvbox dark: warm, low-glare browns with an amber accent. */
@@ -268,19 +281,20 @@
   --color-panel: #282828;
   --color-line: #3c3836;
   --color-accent: #fabd2f;
+  --color-on-accent: #1d2021;
   --color-fg: #ebdbb2;
   --color-fg-muted: #bdae93;
   --color-fg-faint: #928374;
-  --color-danger: #fb4934;
-  --color-danger-soft: rgb(251 73 52 / 0.22);
+  --color-danger: #fc6d5c;
+  --color-danger-soft: rgb(251 73 52 / 0.12);
   --color-warning: #fe8019;
-  --color-warning-soft: rgb(254 128 25 / 0.16);
+  --color-warning-soft: rgb(254 128 25 / 0.14);
   --color-success: #b8bb26;
   --color-verb-get: #b8bb26;
   --color-verb-post: #83a598;
   --color-verb-put: #fabd2f;
   --color-verb-patch: #d3869b;
-  --color-verb-delete: #fb4934;
+  --color-verb-delete: #fb5946;
 }
 
 /* Solarized light: the cream paper palette with its blue accent. */
@@ -289,19 +303,20 @@
   --color-base: #eee8d5;
   --color-panel: #fdf6e3;
   --color-line: #d8d0b8;
-  --color-accent: #268bd2;
+  --color-accent: #2074af;
+  --color-on-accent: #ffffff;
   --color-fg: #073642;
-  --color-fg-muted: #586e75;
-  --color-fg-faint: #8a9a9a;
-  --color-danger: #dc322f;
+  --color-fg-muted: #546a71;
+  --color-fg-faint: #738686;
+  --color-danger: #be2320;
   --color-danger-soft: rgb(220 50 47 / 0.14);
-  --color-warning: #b58900;
+  --color-warning: #7e5f00;
   --color-warning-soft: rgb(181 137 0 / 0.16);
-  --color-success: #738a05;
+  --color-success: #637604;
   --color-verb-get: #5f7300;
-  --color-verb-post: #1f77b4;
-  --color-verb-put: #946c00;
-  --color-verb-patch: #6c71c4;
+  --color-verb-post: #1e74af;
+  --color-verb-put: #906900;
+  --color-verb-patch: #6267c0;
   --color-verb-delete: #c42b28;
 }
 
@@ -311,20 +326,21 @@
   --color-base: #f2e9e1;
   --color-panel: #faf4ed;
   --color-line: #dfd3c8;
-  --color-accent: #b4637a;
+  --color-accent: #ab526b;
+  --color-on-accent: #ffffff;
   --color-fg: #575279;
-  --color-fg-muted: #6e6a86;
-  --color-fg-faint: #9893a5;
-  --color-danger: #b4637a;
+  --color-fg-muted: #696580;
+  --color-fg-faint: #878196;
+  --color-danger: #994960;
   --color-danger-soft: rgb(180 99 122 / 0.15);
-  --color-warning: #a9690f;
+  --color-warning: #8f590d;
   --color-warning-soft: rgb(234 157 52 / 0.2);
-  --color-success: #3f7f77;
-  --color-verb-get: #3f7f77;
+  --color-success: #3c7871;
+  --color-verb-get: #3c7871;
   --color-verb-post: #286983;
-  --color-verb-put: #a9690f;
+  --color-verb-put: #9c610e;
   --color-verb-patch: #7a5ea8;
-  --color-verb-delete: #b4637a;
+  --color-verb-delete: #ab526b;
 }
 
 /*
@@ -339,7 +355,7 @@
 :root[data-theme='indigo-hour'],
 [data-theme-swatch='indigo-hour'] {
   --color-base: rgb(35 40 79 / 0.42);
-  --color-panel: rgb(30 33 66 / 0.86);
+  --color-panel: rgb(30 33 66 / 0.94);
   --color-line: rgb(244 201 158 / 0.16);
   --color-accent: #f4c99e;
   --color-on-accent: #23284f;
@@ -347,7 +363,7 @@
   --color-fg-muted: #c9bfda;
   --color-fg-faint: #9890b8;
   --color-danger: #f29a9e;
-  --color-danger-soft: rgb(242 154 158 / 0.2);
+  --color-danger-soft: rgb(242 154 158 / 0.18);
   --color-warning: #f4c99e;
   --color-warning-soft: rgb(244 201 158 / 0.16);
   --color-success: #8fd6b4;
@@ -379,7 +395,7 @@
 :root[data-theme='cedar-smoke'],
 [data-theme-swatch='cedar-smoke'] {
   --color-base: rgb(30 26 23 / 0.45);
-  --color-panel: rgb(26 22 19 / 0.88);
+  --color-panel: rgb(26 22 19 / 0.94);
   --color-line: rgb(207 198 186 / 0.14);
   --color-accent: #d9b98f;
   --color-on-accent: #1e1a17;
@@ -419,7 +435,7 @@
 :root[data-theme='moon-haze'],
 [data-theme-swatch='moon-haze'] {
   --color-base: rgb(35 40 54 / 0.4);
-  --color-panel: rgb(31 35 47 / 0.86);
+  --color-panel: rgb(31 35 47 / 0.94);
   --color-line: rgb(226 216 199 / 0.14);
   --color-accent: #e2d8c7;
   --color-on-accent: #232836;
@@ -427,7 +443,7 @@
   --color-fg-muted: #bebab3;
   --color-fg-faint: #8e93a0;
   --color-danger: #e6a39c;
-  --color-danger-soft: rgb(230 163 156 / 0.2);
+  --color-danger-soft: rgb(230 163 156 / 0.16);
   --color-warning: #e4cb96;
   --color-warning-soft: rgb(228 203 150 / 0.16);
   --color-success: #aacba5;
@@ -463,12 +479,13 @@
   --color-panel: rgb(243 245 237 / 0.93);
   --color-line: rgb(34 50 37 / 0.14);
   --color-accent: #3f5a40;
+  --color-on-accent: #ffffff;
   --color-fg: #18231a;
   --color-fg-muted: #465746;
   --color-fg-faint: #6b7a69;
-  --color-danger: #a0403c;
+  --color-danger: #993d39;
   --color-danger-soft: rgb(160 64 60 / 0.16);
-  --color-warning: #86601c;
+  --color-warning: #795619;
   --color-warning-soft: rgb(134 96 28 / 0.16);
   --color-success: #2d6a39;
   --color-verb-get: #2d6a39;
@@ -499,7 +516,7 @@
 :root[data-theme='kelp-forest'],
 [data-theme-swatch='kelp-forest'] {
   --color-base: rgb(8 19 15 / 0.4);
-  --color-panel: rgb(9 21 18 / 0.88);
+  --color-panel: rgb(9 21 18 / 0.94);
   --color-line: rgb(227 215 164 / 0.13);
   --color-accent: #dccd8f;
   --color-on-accent: #08130f;
@@ -549,12 +566,13 @@
   --color-panel: rgb(252 247 243 / 0.92);
   --color-line: rgb(62 80 121 / 0.15);
   --color-accent: #3e5079;
+  --color-on-accent: #ffffff;
   --color-fg: #232c47;
   --color-fg-muted: #545e7c;
   --color-fg-faint: #7a839c;
-  --color-danger: #b0465a;
+  --color-danger: #9d3e50;
   --color-danger-soft: rgb(176 70 90 / 0.16);
-  --color-warning: #9a5c24;
+  --color-warning: #895220;
   --color-warning-soft: rgb(154 92 36 / 0.16);
   --color-success: #2b735a;
   --color-verb-get: #2b735a;
@@ -585,7 +603,7 @@
 :root[data-theme='low-tide'],
 [data-theme-swatch='low-tide'] {
   --color-base: rgb(10 26 36 / 0.4);
-  --color-panel: rgb(9 24 33 / 0.88);
+  --color-panel: rgb(9 24 33 / 0.94);
   --color-line: rgb(200 213 199 / 0.13);
   --color-accent: #86b1ac;
   --color-on-accent: #0a1a24;
@@ -628,12 +646,13 @@
   --color-panel: rgb(244 246 248 / 0.93);
   --color-line: rgb(37 42 50 / 0.14);
   --color-accent: #252a32;
+  --color-on-accent: #ffffff;
   --color-fg: #1c2129;
   --color-fg-muted: #4b535e;
   --color-fg-faint: #717985;
-  --color-danger: #a33e4d;
+  --color-danger: #9c3b4a;
   --color-danger-soft: rgb(163 62 77 / 0.16);
-  --color-warning: #8f5f1c;
+  --color-warning: #805519;
   --color-warning-soft: rgb(143 95 28 / 0.16);
   --color-success: #2b7052;
   --color-verb-get: #2b7052;
@@ -666,14 +685,15 @@
   --color-panel: #ffffff;
   --color-line: #d9dee5;
   --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
   --color-fg: #1f2933;
   --color-fg-muted: #52606d;
   --color-fg-faint: #7b8794;
-  --color-danger: #dc2626;
+  --color-danger: #ce2121;
   --color-danger-soft: rgb(254 226 226 / 0.8);
   --color-warning: #b45309;
   --color-warning-soft: rgb(254 243 199 / 0.8);
-  --color-success: #059669;
+  --color-success: #04845d;
   --color-verb-get: #047857;
   --color-verb-post: #0369a1;
   --color-verb-put: #b45309;

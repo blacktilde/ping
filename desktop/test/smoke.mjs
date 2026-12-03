@@ -1144,6 +1144,49 @@ try {
       (await evaluate(`localStorage.getItem('ping.theme')`)) === previewTarget,
     await evaluate(painted)
   )
+  // Enter is the keyboard's way to finish: on a focused card, and from the search field.
+  const pickerOpen = `!!document.querySelector('[data-role="theme-picker"]')`
+  const pressEnter = `document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))`
+  const openPicker = async () => {
+    await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+    await waitFor(
+      async () => (await evaluate(`document.querySelectorAll('[data-role="theme-card"]').length`)) > 0,
+      3000,
+      'the theme picker'
+    )
+  }
+  await openPicker()
+  await evaluate(`document.querySelector('[data-theme-choice="kelp-forest"]')?.focus()`)
+  await wait(100)
+  const focusedCard = await evaluate(`document.activeElement?.dataset.themeChoice ?? document.activeElement?.tagName`)
+  await evaluate(pressEnter)
+  await wait(200)
+  check(
+    'Enter on a theme card applies it and closes the picker',
+    (await evaluate(painted)) === 'kelp-forest' &&
+      (await evaluate(`localStorage.getItem('ping.theme')`)) === 'kelp-forest' &&
+      !(await evaluate(pickerOpen)),
+    `focused ${focusedCard}, painted ${await evaluate(painted)}, stored ${await evaluate(`localStorage.getItem('ping.theme')`)}, open ${await evaluate(pickerOpen)}`
+  )
+  await openPicker()
+  await evaluate(`(() => {
+    const field = document.querySelector('[data-role="theme-search"]');
+    field.focus();
+    field.value = 'fuji';
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`)
+  await wait(200)
+  const searchPreview = await evaluate(painted)
+  await evaluate(pressEnter)
+  await wait(200)
+  check(
+    'Enter in the search field applies the first match and closes',
+    searchPreview === 'fuji-morning' &&
+      (await evaluate(`localStorage.getItem('ping.theme')`)) === 'fuji-morning' &&
+      !(await evaluate(pickerOpen)),
+    `previewed ${searchPreview}, stored ${await evaluate(`localStorage.getItem('ping.theme')`)}, open ${await evaluate(pickerOpen)}`
+  )
+
   // Put the choice back so later sections see the theme they started with.
   await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
   await wait(300)
