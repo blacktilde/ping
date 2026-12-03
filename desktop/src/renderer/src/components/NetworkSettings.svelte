@@ -333,7 +333,7 @@
         type="submit"
         data-role="network-save"
         disabled={saving || !loaded}
-        class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition
+        class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition
                hover:brightness-110 disabled:opacity-50"
       >
         Save

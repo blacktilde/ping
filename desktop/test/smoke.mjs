@@ -1088,7 +1088,7 @@ try {
   // Walk the cycle until it returns. Distinct stops prove none is skipped or repeated; the
   // cap keeps a broken cycle from spinning forever.
   const ring = [initialTheme, await evaluate(`document.documentElement.dataset.theme`)]
-  const MAX_THEMES = 14
+  const MAX_THEMES = 30
   while (ring[ring.length - 1] !== initialTheme && ring.length <= MAX_THEMES) {
     await evaluate(pressCtrlK)
     await wait(200)
@@ -1102,6 +1102,54 @@ try {
     ring[ring.length - 1] === initialTheme && stops.length >= 2 && new Set(stops).size === stops.length,
     ring.join(' -> ')
   )
+
+  // The picker previews without choosing, puts the old theme back on Escape, and keeps a click.
+  const painted = `document.documentElement.dataset.theme`
+  const themeBefore = await evaluate(painted)
+  const beforeChoice = (await evaluate(`localStorage.getItem('ping.theme')`)) ?? 'system'
+  await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+  await waitFor(
+    async () => (await evaluate(`document.querySelectorAll('[data-role="theme-card"]').length`)) > 0,
+    3000,
+    'the theme picker'
+  )
+  const previewTarget = themeBefore === 'low-tide' ? 'fuji-morning' : 'low-tide'
+  await evaluate(`document.querySelector('[data-theme-choice="${previewTarget}"]')?.focus()`)
+  await wait(150)
+  const previewed = await evaluate(painted)
+  const storedDuringPreview = await evaluate(`localStorage.getItem('ping.theme')`)
+  check(
+    'focusing a theme card previews it without saving it',
+    previewed === previewTarget && storedDuringPreview !== previewTarget,
+    `${previewed}, stored ${storedDuringPreview}`
+  )
+  await evaluate(
+    `document.querySelector('[data-role="theme-picker"]')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`
+  )
+  await wait(200)
+  check(
+    'Escape closes the picker and restores the theme',
+    (await evaluate(painted)) === themeBefore &&
+      !(await evaluate(`!!document.querySelector('[data-role="theme-picker"]')`)),
+    await evaluate(painted)
+  )
+  await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+  await wait(300)
+  await evaluate(`document.querySelector('[data-theme-choice="${previewTarget}"]')?.click()`)
+  await evaluate(`document.querySelector('[data-role="theme-done"]')?.click()`)
+  await wait(200)
+  check(
+    'a picked theme stays after Done',
+    (await evaluate(painted)) === previewTarget &&
+      (await evaluate(`localStorage.getItem('ping.theme')`)) === previewTarget,
+    await evaluate(painted)
+  )
+  // Put the choice back so later sections see the theme they started with.
+  await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+  await wait(300)
+  await evaluate(`document.querySelector('[data-theme-choice="${beforeChoice}"]')?.click()`)
+  await evaluate(`document.querySelector('[data-role="theme-done"]')?.click()`)
+  await wait(200)
 
   console.log('--- 10. resizable panels')
   const handles = await evaluate(`(() => {

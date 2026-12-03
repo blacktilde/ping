@@ -171,7 +171,7 @@
       type="button"
       data-role="error-retry"
       onclick={onRetry}
-      class="rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white transition hover:brightness-110"
+      class="rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-on-accent transition hover:brightness-110"
     >
       Try again <span class="ml-1 font-mono text-xs font-normal opacity-80">{sendKey}</span>
     </button>

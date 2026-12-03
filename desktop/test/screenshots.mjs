@@ -32,7 +32,15 @@ const THEMES = [
   'dracula',
   'gruvbox',
   'solarized',
-  'rose-dawn'
+  'rose-dawn',
+  'indigo-hour',
+  'cedar-smoke',
+  'moon-haze',
+  'moss-light',
+  'kelp-forest',
+  'fuji-morning',
+  'low-tide',
+  'snow-country'
 ]
 const THEME = THEMES.includes(process.env.PING_SHOT_THEME) ? process.env.PING_SHOT_THEME : 'dark'
 if (process.env.PING_SHOT_THEME && process.env.PING_SHOT_THEME !== THEME) {
@@ -347,6 +355,18 @@ try {
     )
     await wait(300)
     await capture('variables.png')
+  }
+
+  if (want('theme-picker')) {
+    console.log('--- theme picker')
+    await openRequest('List users', '{{baseUrl}}/users')
+    await evaluate(`document.querySelector('[data-role="theme-picker-open"]')?.click()`)
+    await waitFor(
+      async () => (await evaluate(`document.querySelectorAll('[data-role="theme-card"]').length`)) > 0,
+      4000,
+      'the theme picker'
+    )
+    await capture('theme-picker.png')
   }
 } catch (cause) {
   console.error(`FAIL: ${cause instanceof Error ? cause.message : String(cause)}`)

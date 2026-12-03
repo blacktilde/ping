@@ -135,7 +135,7 @@
           type="submit"
           data-role="export-accept"
           disabled={selected.length === 0}
-          class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition
+          class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition
                  hover:brightness-110 disabled:opacity-40 disabled:hover:brightness-100"
         >
           Export {selected.length === 0 ? '' : selected.length}
