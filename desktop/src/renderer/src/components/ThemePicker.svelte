@@ -40,6 +40,9 @@
   let dialog = $state<HTMLDivElement>()
   let search = $state<HTMLInputElement>()
   const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  // Set once the picker starts to close: a focus or pointer event that lands on a card while the
+  // dialog is being torn down must not preview a theme after the choice is made.
+  let closing = false
 
   const entries: Entry[] = [
     { choice: 'system', label: 'System', dark: false, textured: false },
@@ -82,12 +85,12 @@
 
   const hint = $derived.by(() => {
     if (theme.preview && theme.preview !== resolve(theme.choice)) {
-      return `Previewing ${labelOf(theme.preview)}. Click it to keep it.`
+      return `Previewing ${labelOf(theme.preview)}. Click to apply it, or press Enter to apply it and close.`
     }
     if (theme.choice === 'system') {
       return `Following your system, which shows ${systemNow} right now.`
     }
-    return 'Hover a theme or move with the arrow keys to preview it. A click applies it.'
+    return 'Hover a theme or move with the arrow keys to preview it. Click to apply; Enter applies and closes.'
   })
 
   /*
@@ -96,7 +99,9 @@
    * user never pointed at and override the one they reached with the arrow keys.
    */
   function preview(entry: Entry): void {
-    previewTheme(resolve(entry.choice))
+    if (!closing) {
+      previewTheme(resolve(entry.choice))
+    }
   }
 
   function pick(entry: Entry): void {
@@ -104,20 +109,28 @@
   }
 
   function close(): void {
+    closing = true
     previewTheme(null)
     onClose()
     returnFocus?.focus()
   }
 
   function cancel(): void {
-    setTheme(original)
     close()
+    setTheme(original)
   }
 
   $effect(() => {
     queueMicrotask(() => search?.focus())
-    // Leaving by any route clears a preview, so the app never stays painted in a theme nobody chose.
-    return () => previewTheme(null)
+    // Leaving by any other route still clears a preview, so the app never stays painted in a
+    // theme nobody chose. Not after close(), which has cleared it already: Svelte hands a teardown
+    // the state from before the change that removed the picker, so clearing here after Enter would
+    // repaint the old theme over the one just chosen.
+    return () => {
+      if (!closing) {
+        previewTheme(null)
+      }
+    }
   })
 
   /** Arrow keys walk the grid by its rendered columns, so the step matches what the eye sees. */
@@ -166,10 +179,30 @@
         event.preventDefault()
         first?.focus()
       }
+    } else if (event.key === 'Enter' && !event.isComposing) {
+      // Enter commits: on a card it applies that theme, in the search field the first match
+      // (the one the search is previewing), and either way the picker closes. A click applies
+      // and stays open, for comparing; Enter is the keyboard's way to be done.
+      const active = document.activeElement as HTMLElement | null
+      const card = active?.closest<HTMLElement>('[data-role="theme-card"]')
+      const choice = card ? card.dataset.themeChoice : active === search ? shown[0]?.choice : undefined
+      if (choice) {
+        event.preventDefault()
+        close()
+        setTheme(choice as ThemeChoice)
+      }
     } else if (event.key.startsWith('Arrow')) {
       moveFocus(event)
     }
   }
+
+  // While a search narrows the grid, preview its first match: that is what Enter will apply.
+  $effect(() => {
+    const first = query.trim() ? shown[0] : undefined
+    if (!closing && document.activeElement === search) {
+      previewTheme(first ? resolve(first.choice) : null)
+    }
+  })
 </script>
 
 {#snippet miniature(name: ThemeName, half: '' | 'left' | 'right')}
@@ -373,7 +406,7 @@
       </span>
       <span class="flex items-center gap-1.5">
         <kbd class="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-fg-muted">Enter</kbd>
-        Apply
+        Apply and close
       </span>
       <span class="flex items-center gap-1.5">
         <kbd class="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-fg-muted">Esc</kbd>
