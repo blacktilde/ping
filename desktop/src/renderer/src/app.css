@@ -30,7 +30,10 @@
   --color-panel: #14171c;
   --color-line: #232830;
   --color-accent: #4f8cff;
-  /* Text and icons on an accent fill. A theme whose accent is pale sets a dark ink instead. */
+  /*
+   * Text and icons on an accent fill. A theme whose accent is too pale for white sets a dark ink
+   * from its own ground instead.
+   */
   --color-on-accent: #ffffff;
   --color-fg: #e6e9ef;
   --color-fg-muted: #9aa4b2;
@@ -114,6 +117,7 @@
   --color-panel: rgb(7 10 15 / 0.78);
   --color-line: rgb(255 255 255 / 0.1);
   --color-accent: #6f9dff;
+  --color-on-accent: #070a0f;
   --color-fg: #eef1f6;
   --color-fg-muted: #b3bcc9;
   --color-fg-faint: #7d8798;
@@ -211,6 +215,7 @@
   --color-panel: #272247;
   --color-line: #3a3560;
   --color-accent: #c294ff;
+  --color-on-accent: #1d1b2c;
   --color-fg: #d1d0e2;
   --color-fg-muted: #8481a7;
   --color-fg-faint: #625e87;
@@ -224,6 +229,7 @@
   --color-panel: #3b4252;
   --color-line: #4c566a;
   --color-accent: #88c0d0;
+  --color-on-accent: #2e3440;
   --color-fg: #eceff4;
   --color-fg-muted: #b8c2d4;
   --color-fg-faint: #7b88a1;
@@ -246,6 +252,7 @@
   --color-panel: #282a36;
   --color-line: #44475a;
   --color-accent: #ff79c6;
+  --color-on-accent: #21222c;
   --color-fg: #f8f8f2;
   --color-fg-muted: #bdc0d4;
   --color-fg-faint: #6272a4;
@@ -268,6 +275,7 @@
   --color-panel: #282828;
   --color-line: #3c3836;
   --color-accent: #fabd2f;
+  --color-on-accent: #1d2021;
   --color-fg: #ebdbb2;
   --color-fg-muted: #bdae93;
   --color-fg-faint: #928374;
