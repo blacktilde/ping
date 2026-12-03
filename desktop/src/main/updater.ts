@@ -7,6 +7,8 @@ import {
   macUpdateStaged,
   stageMacUpdate
 } from './mac-update'
+import { log } from './log'
+import { importElectronUpdater } from './updater-import'
 import type { MacUpdateOffer } from './mac-update-verify'
 import type { UpdateState } from '../shared/updates'
 
@@ -16,7 +18,7 @@ import type { UpdateState } from '../shared/updates'
  */
 let updaterModule: Promise<AppUpdater> | undefined
 function loadUpdater(): Promise<AppUpdater> {
-  updaterModule ??= import('electron-updater').then((module) => module.autoUpdater)
+  updaterModule ??= importElectronUpdater().then((exports) => exports.autoUpdater)
   return updaterModule
 }
 
@@ -61,6 +63,9 @@ function snapshot(): UpdateState {
 }
 
 function set(next: Partial<Omit<UpdateState, 'enabled'>>): void {
+  // A failed launch check shows no badge, so the log is the only trace it leaves. The updater
+  // both emits and rejects on one failure, hence only the change into `error`.
+  if (next.status === 'error' && status !== 'error') log('updater', next.error ?? 'unknown error')
   if (next.status !== undefined) status = next.status
   if (next.version !== undefined) version = next.version
   if (next.progress !== undefined) progress = next.progress
